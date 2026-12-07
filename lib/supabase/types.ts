@@ -225,3 +225,67 @@ export interface Booking {
   contact_id: string | null;
   created_at: string;
 }
+
+// --- Client Websites (supabase/migrations/0008_client_websites.sql) ---
+
+export type SiteFieldType = "text" | "textarea" | "url" | "image";
+
+export interface SiteFieldDef {
+  key: string;
+  label: string;
+  type: SiteFieldType;
+}
+
+export interface ClientSite {
+  id: string;
+  owner_id: string | null;
+  slug: string;
+  name: string;
+  domain: string | null;
+  status: "active" | "paused";
+  content: Record<string, string>;
+  field_defs: SiteFieldDef[];
+  created_at: string;
+  updated_at: string;
+}
+
+export type ProductAvailability = "in_stock" | "low_stock" | "out_of_stock";
+
+export interface SiteProduct {
+  id: string;
+  site_id: string;
+  name: string;
+  description: string | null;
+  category: string | null;
+  price: number | null;
+  price_label: string | null;
+  image_url: string | null;
+  availability: ProductAvailability;
+  featured: boolean;
+  visible: boolean;
+  sort_order: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface SiteEnquiry {
+  id: string;
+  site_id: string;
+  name: string;
+  email: string | null;
+  phone: string | null;
+  message: string | null;
+  subject: string | null;
+  status: "new" | "in_progress" | "done";
+  created_at: string;
+}
+
+export interface SiteMedia {
+  id: string;
+  site_id: string;
+  path: string;
+  url: string;
+  filename: string;
+  size_bytes: number | null;
+  created_at: string;
+}

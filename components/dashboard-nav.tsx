@@ -9,6 +9,7 @@ const links = [
   { href: "/dashboard/voice", label: "AI Reception" },
   { href: "/dashboard/booking", label: "Booking" },
   { href: "/dashboard/dealpro", label: "Deal Pro" },
+  { href: "/dashboard/website", label: "Website" },
   { href: "/dashboard/billing", label: "Billing" },
 ];
 

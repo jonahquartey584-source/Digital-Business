@@ -2,6 +2,16 @@
 
 const isDev = process.env.NODE_ENV === "development";
 
+const supabaseOrigin = (() => {
+  try {
+    return process.env.NEXT_PUBLIC_SUPABASE_URL
+      ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).origin
+      : "";
+  } catch {
+    return "";
+  }
+})();
+
 // Content Security Policy. No third-party scripts run in the browser (Stripe
 // Checkout/Portal and Supabase are reached server-side or by full-page
 // redirect), so everything is locked to this origin. 'unsafe-inline' for
@@ -11,7 +21,8 @@ const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' blob: data:",
+  // Supabase Storage (public site-media bucket) for client website images.
+  `img-src 'self' blob: data:${supabaseOrigin ? ` ${supabaseOrigin}` : ""}`,
   "font-src 'self'",
   "connect-src 'self'",
   "object-src 'none'",
@@ -36,6 +47,11 @@ const securityHeaders = [
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Client website image uploads (Website → Media / Products) go through
+  // server actions; the 1MB default is too small for photos.
+  experimental: {
+    serverActions: { bodySizeLimit: "6mb" },
+  },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },
