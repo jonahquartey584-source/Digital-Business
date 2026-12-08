@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { getAccessibleSite } from "@/lib/website/access";
+import { ShopAdminPassword } from "@/components/shop-admin-password";
 
 export const dynamic = "force-dynamic";
 
@@ -12,6 +13,7 @@ export default async function ConnectPage({ params }: { params: Promise<{ siteId
 
   return (
     <div className="space-y-4">
+      {site.staff_url && <ShopAdminPassword siteId={site.id} />}
       <div className="card space-y-2 p-6">
         <h2 className="font-display text-lg font-bold text-cream">Connected to your website</h2>
         <p className="text-sm text-cream-dim">

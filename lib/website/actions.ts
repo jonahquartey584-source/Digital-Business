@@ -548,3 +548,42 @@ export async function redeemAccessCode(_prev: FormState, formData: FormData): Pr
 
   redirect(`/dashboard/website/${site.id}`);
 }
+
+// ---------------------------------------------------------------------------
+// Shop admin password (the client's separate admin page, e.g. MobiXpert staff)
+
+export type AdminPasswordState = FormState & { password?: string };
+
+/**
+ * Sets a NEW password on the client's admin page and shows it once. Passwords
+ * are stored hashed on the admin page, so the current one can't be looked up —
+ * resetting is how a forgotten password is recovered. Needs STAFF_ADMIN_KEY set
+ * both here and on the admin page's host.
+ */
+export async function resetShopAdminPassword(
+  siteId: string,
+  _prev: AdminPasswordState
+): Promise<AdminPasswordState> {
+  const { site } = await requireSite(siteId);
+  const key = process.env.STAFF_ADMIN_KEY;
+  if (!site.staff_url || !key) {
+    return { error: "Password reset isn't set up for this site yet. Contact Qp Digital." };
+  }
+
+  const alphabet = "abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ23456789";
+  const bytes = randomBytes(12);
+  const chars = Array.from(bytes, (b) => alphabet[b % alphabet.length]);
+  const password = `${chars.slice(0, 4).join("")}-${chars.slice(4, 8).join("")}-${chars.slice(8, 12).join("")}`;
+
+  try {
+    const res = await fetch(`${new URL(site.staff_url).origin}/api/staff/reset`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-admin-key": key },
+      body: JSON.stringify({ password }),
+    });
+    if (!res.ok) return { error: "Could not reset the password. Please try again." };
+  } catch {
+    return { error: "Could not reach the admin page. Please try again." };
+  }
+  return { error: null, ok: true, password };
+}
