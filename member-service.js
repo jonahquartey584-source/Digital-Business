@@ -1,4 +1,4 @@
-const savedMemberTheme = localStorage.getItem("qpTheme") === "light" ? "light" : "dark";
+const savedMemberTheme = "light";
 document.documentElement.dataset.theme = savedMemberTheme;
 
 const servicePage = document.querySelector("[data-member-service]");

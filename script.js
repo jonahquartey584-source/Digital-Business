@@ -16,7 +16,7 @@ function syncThemeToggle() {
 
 syncThemeToggle();
 themeToggle?.addEventListener("click", () => {
-  const nextTheme = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+  const nextTheme = "light";
   document.documentElement.dataset.theme = nextTheme;
   try { localStorage.setItem("qpTheme", nextTheme); } catch (_) {}
   syncThemeToggle();

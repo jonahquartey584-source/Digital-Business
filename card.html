@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en-GB" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,7 +11,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-  <meta name="theme-color" content="#0c0b09" />
+  <meta name="theme-color" content="#f7f3ea" />
 
   <meta property="og:type" content="profile" />
   <meta property="og:locale" content="en_GB" />
@@ -27,9 +27,9 @@
   <link rel="stylesheet" href="style.css" />
   <script>
     try {
-      document.documentElement.dataset.theme = localStorage.getItem("qpTheme") === "light" ? "light" : "dark";
+      document.documentElement.dataset.theme = "light";
     } catch (_) {
-      document.documentElement.dataset.theme = "dark";
+      document.documentElement.dataset.theme = "light";
     }
   </script>
   <noscript><style>[data-reveal] { opacity: 1 !important; transform: none !important; }</style></noscript>

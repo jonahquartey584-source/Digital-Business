@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en-GB" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -20,7 +20,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-  <meta name="theme-color" content="#0c0b09" />
+  <meta name="theme-color" content="#f7f3ea" />
 
   <!-- Open Graph / Twitter — how this page looks when shared (Slack, iMessage, Twitter, etc.) -->
   <meta property="og:type" content="website" />
@@ -43,9 +43,9 @@
   <link rel="stylesheet" href="style.css" />
   <script>
     try {
-      document.documentElement.dataset.theme = localStorage.getItem("qpTheme") === "light" ? "light" : "dark";
+      document.documentElement.dataset.theme = "light";
     } catch (_) {
-      document.documentElement.dataset.theme = "dark";
+      document.documentElement.dataset.theme = "light";
     }
   </script>
   <noscript><style>[data-reveal] { opacity: 1 !important; transform: none !important; }</style></noscript>
@@ -107,11 +107,6 @@
         <a href="#contact">Contact</a>
         <a class="nav-secondary" href="members.html">Members Portal</a>
       </nav>
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" aria-pressed="false">
-        <svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg>
-        <svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5 8.5 8.5 0 1 0 20.5 15.2Z"/></svg>
-        <span class="theme-toggle__label">Light</span>
-      </button>
       <a class="btn btn--primary btn--nav" href="#enquire">Get a Quote</a>
       <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
         <span></span><span></span><span></span>
@@ -161,6 +156,13 @@
           </ul>
         </div>
 
+        <div class="hero__visual">
+          <div class="hero__showcase" aria-label="Examples of work">
+            <figure class="hero__shot hero__shot--main"><img src="assets/showcase-site-florist.webp" alt="Example website for an independent florist" width="640" height="380" loading="eager" /><figcaption>Website</figcaption></figure>
+            <figure class="hero__shot hero__shot--a"><img src="assets/showcase-crm.webp" alt="Example CRM dashboard" width="640" height="380" loading="lazy" /><figcaption>CRM</figcaption></figure>
+            <figure class="hero__shot hero__shot--b"><img src="assets/showcase-booking.webp" alt="Example online booking system" width="640" height="380" loading="lazy" /><figcaption>Booking</figcaption></figure>
+          </div>
+          <p class="hero__showcase-note">Examples of the websites and systems we build.</p>
         <div class="hero__rotator" id="heroRotator">
           <div class="hero__rotator-head">
             <span class="panel-icon" aria-hidden="true">
@@ -180,6 +182,7 @@
           <div class="hero__rotator-progress" aria-hidden="true">
             <span id="heroRotatorProgressBar"></span>
           </div>
+        </div>
         </div>
       </div>
     </section>

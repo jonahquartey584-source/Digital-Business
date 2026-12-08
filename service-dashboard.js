@@ -50,8 +50,4 @@ if (!purchase || !dashboard) {
   document.getElementById("serviceDashboard").hidden = false;
 }
 
-const themeToggle = document.getElementById("themeToggle");
-const themeLabel = themeToggle.querySelector(".theme-toggle__label");
-function syncTheme() { const light = document.documentElement.dataset.theme === "light"; themeLabel.textContent = light ? "Dark" : "Light"; }
-syncTheme();
-themeToggle.addEventListener("click", () => { const next = document.documentElement.dataset.theme === "light" ? "dark" : "light"; document.documentElement.dataset.theme = next; localStorage.setItem("qpTheme", next); syncTheme(); });
+document.documentElement.dataset.theme = "light"; // light is the only theme

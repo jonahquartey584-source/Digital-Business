@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en-GB" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="member-service.css" />
   <script type="importmap">{"imports":{"@netlify/identity":"https://esm.sh/@netlify/identity"}}</script>
-  <script>try{document.documentElement.dataset.theme=localStorage.getItem("qpTheme")==="light"?"light":"dark"}catch(_){document.documentElement.dataset.theme="dark"}</script>
+  <script>document.documentElement.dataset.theme="light"</script>
 </head>
 <body>
   <div class="gold-rule"></div>
@@ -27,7 +27,6 @@
         <a href="index.html#contact">Contact</a>
         <a class="nav-secondary" href="members.html" aria-current="page">Members Portal</a>
       </nav>
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme" aria-pressed="false"><span class="theme-toggle__label">Light</span></button>
       <a class="btn btn--primary btn--nav" href="index.html#enquire">Get a Quote</a>
       <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>

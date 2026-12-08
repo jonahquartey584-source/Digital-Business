@@ -123,20 +123,8 @@ adminModeButton.addEventListener("click", () => selectPortalMode("admin"));
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
-const themeToggle = document.getElementById("themeToggle");
-const themeLabel = themeToggle.querySelector(".theme-toggle__label");
-function syncTheme() {
-  const light = document.documentElement.dataset.theme === "light";
-  themeLabel.textContent = light ? "Dark" : "Light";
-  themeToggle.setAttribute("aria-pressed", String(light));
-}
-syncTheme();
-themeToggle.addEventListener("click", () => {
-  const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
-  document.documentElement.dataset.theme = next;
-  localStorage.setItem("qpTheme", next);
-  syncTheme();
-});
+// Light is the only theme: nothing to toggle.
+document.documentElement.dataset.theme = "light";
 
 const navToggle = document.getElementById("navToggle");
 navToggle.addEventListener("click", () => {
