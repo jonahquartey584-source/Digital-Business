@@ -217,6 +217,7 @@ function renderPurchases(purchases, profile = null) {
   quoteModal.addEventListener("click", (event) => { if (event.target === quoteModal) quoteModal.hidden = true; });
   document.getElementById("memberLogout").addEventListener("click", async () => {
     await logout().catch(() => {});
+    await fetch("/api/member-device", { method: "DELETE" }).catch(() => {});
     localStorage.removeItem(MEMBER_SESSION_STORAGE_KEY);
     sessionStorage.removeItem(MEMBER_SESSION_STORAGE_KEY);
     results.hidden = true;
@@ -410,7 +411,9 @@ function renderOnboardingWizard(purchases, email) {
 
 async function openMemberPortal(purchases, email, remember = false) {
   activeMemberState = { email: email.toLowerCase(), purchases, remember };
-  const memberSession = JSON.stringify({ email, purchases, expiresAt: Date.now() + (30 * 24 * 60 * 60 * 1000) });
+  // Remember this device (server-signed cookie) so they never have to type the password here again.
+  if (remember) fetch("/api/member-device", { method: "POST" }).catch(() => {});
+  const memberSession = JSON.stringify({ email, purchases, expiresAt: Date.now() + (365 * 24 * 60 * 60 * 1000) });
   if (remember) {
     localStorage.setItem(MEMBER_SESSION_STORAGE_KEY, memberSession);
     sessionStorage.removeItem(MEMBER_SESSION_STORAGE_KEY);
@@ -458,7 +461,7 @@ function saveRefreshedMemberSession(state) {
   storage.setItem(MEMBER_SESSION_STORAGE_KEY, JSON.stringify({
     email: state.email,
     purchases: state.purchases,
-    expiresAt: Date.now() + (30 * 24 * 60 * 60 * 1000),
+    expiresAt: Date.now() + (365 * 24 * 60 * 60 * 1000),
   }));
   otherStorage.removeItem(MEMBER_SESSION_STORAGE_KEY);
 }
@@ -604,8 +607,22 @@ if (identityUser?.email) {
   });
 }
 
+// Remembered device: if Identity has lapsed but this browser carries the signed
+// device cookie, the server still recognises the member — restore without a password.
+if (!identityUser?.email) {
+  try {
+    const response = await fetch("/api/member-purchases", { cache: "no-store" });
+    if (response.ok) {
+      const data = await response.json();
+      if (data.status === "ok" && data.email && Array.isArray(data.purchases)) {
+        await openMemberPortal(data.purchases, data.email, true);
+      }
+    }
+  } catch { /* fall through to the normal sign-in form */ }
+}
+
 const rememberedMember = localStorage.getItem(MEMBER_SESSION_STORAGE_KEY) || sessionStorage.getItem(MEMBER_SESSION_STORAGE_KEY);
-if (rememberedMember) {
+if (rememberedMember && !activeMemberState) {
   try {
     const session = JSON.parse(rememberedMember);
     if (identityUser?.email?.toLowerCase() === session.email?.toLowerCase() && session.expiresAt > Date.now() && Array.isArray(session.purchases)) {

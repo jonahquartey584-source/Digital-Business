@@ -1,13 +1,14 @@
 import type { Config, Context } from "@netlify/functions";
 import { getStore } from "@netlify/blobs";
 import { getUser } from "@netlify/identity";
-import { adminUrlFor, json, type ClientRecord } from "./_shared.mts";
+import { adminUrlFor, emailFromDeviceCookie, json, type ClientRecord } from "./_shared.mts";
 
-export default async (_req: Request, _context: Context) => {
-  const user = await getUser();
-  if (!user?.email) return json(401, { status: "error", message: "Please sign in again." });
+export default async (req: Request, _context: Context) => {
+  const user = await getUser().catch(() => null);
+  const signedInEmail = user?.email ?? emailFromDeviceCookie(req);
+  if (!signedInEmail) return json(401, { status: "error", message: "Please sign in again." });
 
-  const email = user.email.trim().toLowerCase();
+  const email = signedInEmail.trim().toLowerCase();
   const store = getStore({ name: "clients", consistency: "strong" });
   const { blobs } = await store.list();
   const purchases = [];
@@ -29,7 +30,7 @@ export default async (_req: Request, _context: Context) => {
   }
 
   if (!purchases.length) return json(404, { status: "error", message: "No active purchases were found for this account." });
-  return json(200, { status: "ok", purchases });
+  return json(200, { status: "ok", email, purchases });
 };
 
 export const config: Config = { path: "/api/member-purchases" };

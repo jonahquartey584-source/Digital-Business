@@ -10,11 +10,12 @@ import type { Config, Context } from "@netlify/functions";
 import { getStore } from "@netlify/blobs";
 import { getUser } from "@netlify/identity";
 import { createHmac, randomBytes } from "node:crypto";
-import { adminUrlFor, type ClientRecord } from "./_shared.mts";
+import { adminUrlFor, emailFromDeviceCookie, type ClientRecord } from "./_shared.mts";
 
 export default async (req: Request, _context: Context) => {
   const user = await getUser().catch(() => null);
-  if (!user?.email) return Response.redirect(new URL("/members.html", req.url), 302);
+  const memberEmail = user?.email ?? emailFromDeviceCookie(req);
+  if (!memberEmail) return Response.redirect(new URL("/members.html", req.url), 302);
 
   const account = (new URL(req.url).searchParams.get("account") ?? "").trim().toUpperCase();
   if (!account) return new Response("Missing account", { status: 400 });
@@ -24,7 +25,7 @@ export default async (req: Request, _context: Context) => {
   const owns =
     client &&
     client.status === "active" &&
-    (client.clientEmail ?? "").trim().toLowerCase() === user.email.trim().toLowerCase();
+    (client.clientEmail ?? "").trim().toLowerCase() === memberEmail.trim().toLowerCase();
   const adminUrl = owns ? adminUrlFor(client) : null;
   if (!owns || !adminUrl) return new Response("Not found", { status: 404 });
 

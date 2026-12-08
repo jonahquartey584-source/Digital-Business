@@ -283,6 +283,43 @@ export function adminUrlFor(client: { adminUrl?: string | null; clientEmail?: st
   }
 }
 
+// --- Remembered devices -----------------------------------------------------
+// After a member signs in with "keep me signed in", this browser gets a
+// long-lived, signed, HttpOnly cookie. It lets member-purchases and
+// member-admin-link recognise the same person on the same device without a
+// password, until they sign out or it expires. Signed with ADMIN_SESSION_SECRET.
+
+export const DEVICE_COOKIE = "qp_device";
+export const DEVICE_TTL_SECONDS = 365 * 24 * 60 * 60;
+
+function deviceSignature(email: string, exp: number): string {
+  const secret = Netlify.env.get("ADMIN_SESSION_SECRET") ?? "";
+  return createHmac("sha256", secret).update(`device:${email}:${exp}`).digest("hex");
+}
+
+export function deviceCookieValue(email: string): string {
+  const exp = Math.floor(Date.now() / 1000) + DEVICE_TTL_SECONDS;
+  const e = email.trim().toLowerCase();
+  return `${Buffer.from(e).toString("base64url")}.${exp}.${deviceSignature(e, exp)}`;
+}
+
+export function emailFromDeviceCookie(req: Request): string | null {
+  const secret = Netlify.env.get("ADMIN_SESSION_SECRET") ?? "";
+  if (!secret) return null;
+  const m = (req.headers.get("cookie") ?? "").match(new RegExp(`(?:^|; )${DEVICE_COOKIE}=([^;]+)`));
+  if (!m) return null;
+  const [emailB64, expStr, sig] = m[1].split(".");
+  const exp = Number(expStr);
+  if (!emailB64 || !sig || !Number.isFinite(exp) || exp * 1000 < Date.now()) return null;
+  const email = Buffer.from(emailB64, "base64url").toString("utf8");
+  return safeEqual(sig, deviceSignature(email, exp)) ? email : null;
+}
+
+export function deviceSetCookieHeader(email: string): string {
+  return `${DEVICE_COOKIE}=${deviceCookieValue(email)}; Path=/; Max-Age=${DEVICE_TTL_SECONDS}; HttpOnly; Secure; SameSite=Lax`;
+}
+export const DEVICE_CLEAR_COOKIE = `${DEVICE_COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax`;
+
 export interface ClientRecord {
   account: string;
   code: string;
