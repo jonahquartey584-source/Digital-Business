@@ -4,11 +4,12 @@ import { useActionState } from "react";
 import { setPasswordAction } from "@/lib/auth-actions";
 import { SubmitButton } from "@/components/submit-button";
 
-export function SetPasswordForm() {
+export function SetPasswordForm({ next }: { next?: string }) {
   const [state, formAction] = useActionState(setPasswordAction, { error: null });
 
   return (
     <form action={formAction} className="mt-6 space-y-4">
+      {next && <input type="hidden" name="next" value={next} />}
       <div>
         <label className="label" htmlFor="password">New password</label>
         <input

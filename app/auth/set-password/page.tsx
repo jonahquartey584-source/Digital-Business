@@ -7,7 +7,12 @@ import { SetPasswordForm } from "@/components/set-password-form";
 
 export const dynamic = "force-dynamic";
 
-export default async function SetPasswordPage() {
+export default async function SetPasswordPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ next?: string }>;
+}) {
+  const { next } = await searchParams;
   if (!isSupabaseConfigured) redirect("/login");
 
   const supabase = await createClient();
@@ -32,7 +37,7 @@ export default async function SetPasswordPage() {
             Your account for <span className="text-cream">{user.email}</span> is
             ready — set a password so you can log back in.
           </p>
-          <SetPasswordForm />
+          <SetPasswordForm next={next} />
         </div>
       </div>
     </main>

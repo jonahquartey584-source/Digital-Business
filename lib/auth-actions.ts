@@ -119,6 +119,9 @@ export async function setPasswordAction(
   const { error } = await supabase.auth.updateUser({ password });
   if (error) return { error: error.message };
 
+  // Only same-site paths (e.g. a client's website page), never an external URL.
+  const next = String(formData.get("next") ?? "");
+  if (next.startsWith("/") && !next.startsWith("//") && !next.startsWith("/\\")) redirect(next);
   redirect("/dashboard?welcome=1");
 }
 

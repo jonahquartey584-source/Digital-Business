@@ -12,10 +12,14 @@ export default function AccessPage() {
     <>
       <h1 className="font-display text-xl font-bold text-cream">Manage your website</h1>
       <p className="mt-1 text-sm text-cream-dim">
-        Enter the access code Qp Digital gave you.
+        Enter your email and the access code Qp Digital gave you. The first time, you'll choose a password.
       </p>
 
       <form action={formAction} className="mt-6 space-y-4">
+        <div>
+          <label className="label" htmlFor="email">Email address</label>
+          <input className="input" id="email" name="email" type="email" autoComplete="email" placeholder="you@business.com" required />
+        </div>
         <div>
           <label className="label" htmlFor="code">Access code</label>
           <input

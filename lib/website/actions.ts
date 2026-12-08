@@ -491,15 +491,18 @@ export async function revokeAccessCode(codeId: string) {
 /** Public: exchanges a valid code for a signed-in session on the site's owner account. */
 export async function redeemAccessCode(_prev: FormState, formData: FormData): Promise<FormState> {
   const raw = String(formData.get("code") ?? "");
+  const emailInput = String(formData.get("email") ?? "").trim().toLowerCase();
   if (normalizeCode(raw).length < 8) return { error: "That code isn't valid." };
 
   const admin = createAdminClient();
   const { data: row } = await admin
     .from("site_access_codes")
-    .select("id, site_id, revoked")
+    .select("id, site_id, revoked, email")
     .eq("code_hash", hashCode(raw))
-    .maybeSingle<{ id: string; site_id: string; revoked: boolean }>();
-  if (!row || row.revoked) {
+    .maybeSingle<{ id: string; site_id: string; revoked: boolean; email: string | null }>();
+  // A code issued for a specific email only works with that email.
+  const emailMismatch = !!row?.email && row.email.toLowerCase() !== emailInput;
+  if (!row || row.revoked || emailMismatch) {
     await new Promise((r) => setTimeout(r, 800)); // slow down guessing
     return { error: "That code isn't valid." };
   }
@@ -513,17 +516,30 @@ export async function redeemAccessCode(_prev: FormState, formData: FormData): Pr
 
   let ownerId = site.owner_id;
   if (!ownerId) {
-    // No account assigned yet: create a passwordless one just for this site.
-    const { data: created, error } = await admin.auth.admin.createUser({
-      email: `${site.slug}-${randomUUID().slice(0, 8)}@clients.qpdigital.local`,
-      email_confirm: true,
-    });
-    if (error || !created.user) return { error: "Could not sign you in. Contact Qp Digital." };
-    ownerId = created.user.id;
+    // No account assigned yet: use the email the code was issued for (an
+    // existing account, or a new passwordless one), else a throwaway address.
+    if (row.email) {
+      const { data: existing } = await admin
+        .from("profiles")
+        .select("id")
+        .eq("email", row.email.toLowerCase())
+        .maybeSingle<{ id: string }>();
+      ownerId = existing?.id ?? null;
+    }
+    if (!ownerId) {
+      const { data: created, error } = await admin.auth.admin.createUser({
+        email: row.email ?? `${site.slug}-${randomUUID().slice(0, 8)}@clients.qpdigital.local`,
+        email_confirm: true,
+      });
+      if (error || !created.user) return { error: "Could not sign you in. Contact Qp Digital." };
+      ownerId = created.user.id;
+    }
     await admin.from("client_sites").update({ owner_id: ownerId }).eq("id", site.id);
   }
 
   const { data: userData } = await admin.auth.admin.getUserById(ownerId);
+  // First ever sign-in: let them choose a password, then continue to their site.
+  const firstTime = !userData?.user?.last_sign_in_at;
   const email = userData?.user?.email;
   if (!email) return { error: "Could not sign you in. Contact Qp Digital." };
 
@@ -546,7 +562,8 @@ export async function redeemAccessCode(_prev: FormState, formData: FormData): Pr
     .update({ last_used_at: new Date().toISOString() })
     .eq("id", row.id);
 
-  redirect(`/dashboard/website/${site.id}`);
+  const dest = `/dashboard/website/${site.id}`;
+  redirect(firstTime ? `/auth/set-password?next=${encodeURIComponent(dest)}` : dest);
 }
 
 // ---------------------------------------------------------------------------

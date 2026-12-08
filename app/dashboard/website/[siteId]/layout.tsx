@@ -33,7 +33,7 @@ export default async function SiteLayout({
       </div>
       {site.staff_url && (
         <a
-          href={site.staff_url}
+          href={`/dashboard/website/${site.id}/staff-link`}
           target="_blank"
           rel="noopener noreferrer"
           className="card mb-6 flex items-center justify-between gap-4 border-gold-600/50 p-5 hover:border-gold-400"
@@ -41,7 +41,7 @@ export default async function SiteLayout({
           <div>
             <p className="font-display text-lg font-bold text-cream">Open your shop admin</p>
             <p className="text-sm text-cream-dim">
-              Bookings, repair jobs, orders and customers. Sign in with the same access code.
+              Bookings, repair jobs, orders and customers. You're signed in automatically.
             </p>
           </div>
           <span className="btn-primary whitespace-nowrap">Open admin ↗</span>
