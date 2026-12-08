@@ -243,6 +243,7 @@ export interface ClientSite {
   name: string;
   domain: string | null;
   status: "active" | "paused";
+  staff_url: string | null;
   content: Record<string, string>;
   field_defs: SiteFieldDef[];
   created_at: string;

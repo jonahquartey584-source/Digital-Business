@@ -206,6 +206,10 @@ export function SiteAdminForm({ site, ownerEmail, fieldDefs }: { site: ClientSit
           </select>
         </div>
         <div className="sm:col-span-2">
+          <label className="label">Admin page link shown to the client (optional, https)</label>
+          <input className="input" name="staff_url" defaultValue={site.staff_url ?? ""} placeholder="https://mobixpert.netlify.app/staff" />
+        </div>
+        <div className="sm:col-span-2">
           <label className="label">Extra editable fields — one per line: key | Label | text/textarea/url/image</label>
           <textarea className="input font-mono text-xs" name="field_defs" rows={4} defaultValue={fieldDefs} placeholder="hero_title | Homepage headline | text" />
         </div>

@@ -48,6 +48,17 @@ function cleanUrl(value: string): string | null {
   }
 }
 
+/** Only https links are allowed for the staff/admin link. */
+function cleanHttpsUrl(value: string | null): string | null {
+  if (!value) return null;
+  try {
+    const u = new URL(/^[a-z][a-z0-9+.-]*:/i.test(value) ? value : `https://${value}`);
+    return u.protocol === "https:" ? u.toString() : null;
+  } catch {
+    return null;
+  }
+}
+
 async function requireSite(siteId: string) {
   const access = await getAccessibleSite(siteId);
   if (!access) redirect("/dashboard/website");
@@ -406,6 +417,7 @@ export async function updateSiteAdmin(
       domain: domainRaw ? domainRaw.replace(/^https?:\/\//i, "").replace(/\/.*$/, "") : null,
       status: formData.get("status") === "paused" ? "paused" : "active",
       field_defs: defs,
+      staff_url: cleanHttpsUrl(str(formData, "staff_url")),
     } satisfies Partial<ClientSite>)
     .eq("id", siteId);
   if (error) return { error: "Could not save the site." };
