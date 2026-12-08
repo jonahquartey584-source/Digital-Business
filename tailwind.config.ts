@@ -8,26 +8,30 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Site palette, matched to qp-digital.netlify.app — warm black,
-        // gold/bronze accent, off-white/cream text.
+        // Qp Digital light theme — warm cream surfaces, deep gold accent, dark
+        // brown text (matches qp-digital.co.uk). Token names are kept from the
+        // earlier dark theme so every page picks the new look up automatically:
+        //   ink   = page/surface backgrounds (now light)
+        //   cream = text colours (now dark)
+        //   gold  = accent, darkened so it reads on light backgrounds
         ink: {
-          DEFAULT: "#0A0806", // page background
-          soft: "#120E0A", // header/footer, slightly raised
-          card: "#171310", // card surfaces
-          border: "#2B2318", // hairline borders on dark
+          DEFAULT: "#FBF8F1", // page background
+          soft: "#F4EEDF", // header/footer, slightly deeper
+          card: "#FFFFFF", // card surfaces
+          border: "#E7DDC9", // hairline borders
         },
         gold: {
-          100: "#F3E3BE",
-          200: "#EBD3A0",
-          300: "#E4C287",
-          400: "#D9AF63",
-          500: "#C9973F",
-          600: "#B07B2E",
-          700: "#8F5F22",
+          100: "#F7EBCB",
+          200: "#C99A47",
+          300: "#8F5F22", // accent text + primary buttons
+          400: "#A06C22",
+          500: "#B8862F",
+          600: "#C9A25A",
+          700: "#7A4F1B",
         },
         cream: {
-          DEFAULT: "#F1E9D8",
-          dim: "#B9AE99",
+          DEFAULT: "#2B2217", // primary text
+          dim: "#6B5F4D", // secondary text
         },
       },
       fontFamily: {

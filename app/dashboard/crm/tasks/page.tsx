@@ -81,7 +81,7 @@ export default async function TasksPage() {
             <div key={task.id} className="flex items-center justify-between gap-4 p-4">
               <div className="min-w-0">
                 <p className="font-medium text-cream">{task.title}</p>
-                <p className={`text-sm ${isOverdue(task) ? "text-red-400" : "text-cream-dim"}`}>
+                <p className={`text-sm ${isOverdue(task) ? "text-red-600" : "text-cream-dim"}`}>
                   {task.due_date ? `Due ${task.due_date}${isOverdue(task) ? " — overdue" : ""}` : "No due date"}
                   {(nameFor(task.contact_id, contactList) || nameFor(task.lead_id, leadList)) &&
                     ` · ${nameFor(task.contact_id, contactList) ?? nameFor(task.lead_id, leadList)}`}
@@ -92,7 +92,7 @@ export default async function TasksPage() {
                   <button type="submit" className="btn-primary text-xs">Mark done</button>
                 </form>
                 <form action={deleteTask.bind(null, task.id)}>
-                  <button type="submit" className="btn-ghost text-red-400 hover:text-red-300">Delete</button>
+                  <button type="submit" className="btn-ghost text-red-600 hover:text-red-700">Delete</button>
                 </form>
               </div>
             </div>
@@ -115,7 +115,7 @@ export default async function TasksPage() {
                   <button type="submit" className="btn-ghost text-xs">Reopen</button>
                 </form>
                 <form action={deleteTask.bind(null, task.id)}>
-                  <button type="submit" className="btn-ghost text-red-400 hover:text-red-300">Delete</button>
+                  <button type="submit" className="btn-ghost text-red-600 hover:text-red-700">Delete</button>
                 </form>
               </div>
             </div>

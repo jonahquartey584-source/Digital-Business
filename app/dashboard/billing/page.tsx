@@ -102,7 +102,7 @@ export default async function BillingPage({
         </p>
       )}
       {sp.success && (
-        <p className="mt-4 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-400">
+        <p className="mt-4 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-700">
           Subscription updated. It may take a few seconds to appear below.
         </p>
       )}
@@ -118,7 +118,7 @@ export default async function BillingPage({
         </div>
       )}
       {upgradeSlug && !upgradeActive && (
-        <p className="mt-4 rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-400">
+        <p className="mt-4 rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-700">
           Subscribe to {PRODUCTS[upgradeSlug].name} below to unlock that part
           of your dashboard.
         </p>

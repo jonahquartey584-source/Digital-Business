@@ -15,7 +15,7 @@ export function DealCard({ deal }: { deal: CrmDeal }) {
         <p className="font-medium text-cream">{deal.title}</p>
         <button
           onClick={() => startTransition(() => deleteDeal(deal.id))}
-          className="text-xs text-cream-dim hover:text-red-400"
+          className="text-xs text-cream-dim hover:text-red-600"
           aria-label="Delete deal"
         >
           ✕

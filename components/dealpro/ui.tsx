@@ -63,7 +63,7 @@ export function Stat({
       </div>
       <div
         className={`mt-1.5 whitespace-nowrap font-mono text-xl font-medium tabular-nums tracking-tight ${
-          negative ? "text-red-400" : "text-cream"
+          negative ? "text-red-600" : "text-cream"
         }`}
       >
         {value}

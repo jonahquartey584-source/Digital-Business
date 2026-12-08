@@ -1,7 +1,7 @@
 /**
  * Decorative gold node/line network + orbit ring, matching the hero
  * background on qp-digital.netlify.app. Pure SVG, absolutely positioned,
- * non-interactive — safe to drop behind any dark section.
+ * non-interactive — safe to drop behind any section.
  */
 export function BackgroundDots({ className = "" }: { className?: string }) {
   const nodes: [number, number][] = [
@@ -27,7 +27,7 @@ export function BackgroundDots({ className = "" }: { className?: string }) {
       >
         <defs>
           <radialGradient id="qp-orb" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#B07B2E" stopOpacity="0.35" />
+            <stop offset="0%" stopColor="#B07B2E" stopOpacity="0.18" />
             <stop offset="100%" stopColor="#B07B2E" stopOpacity="0" />
           </radialGradient>
         </defs>
@@ -38,7 +38,7 @@ export function BackgroundDots({ className = "" }: { className?: string }) {
           cy="420"
           r="220"
           fill="none"
-          stroke="#D9AF63"
+          stroke="#B8862F"
           strokeOpacity="0.18"
         />
         <circle
@@ -46,7 +46,7 @@ export function BackgroundDots({ className = "" }: { className?: string }) {
           cy="420"
           r="320"
           fill="none"
-          stroke="#D9AF63"
+          stroke="#B8862F"
           strokeOpacity="0.1"
         />
 
@@ -57,14 +57,14 @@ export function BackgroundDots({ className = "" }: { className?: string }) {
             y1={nodes[a][1]}
             x2={nodes[b][0]}
             y2={nodes[b][1]}
-            stroke="#D9AF63"
-            strokeOpacity="0.25"
+            stroke="#B8862F"
+            strokeOpacity="0.22"
             strokeWidth="1"
           />
         ))}
 
         {nodes.map(([x, y], i) => (
-          <circle key={i} cx={x} cy={y} r={i % 3 === 0 ? 4 : 2.5} fill="#D9AF63" fillOpacity="0.6" />
+          <circle key={i} cx={x} cy={y} r={i % 3 === 0 ? 4 : 2.5} fill="#B8862F" fillOpacity="0.45" />
         ))}
       </svg>
     </div>

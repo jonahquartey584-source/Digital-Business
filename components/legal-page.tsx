@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { MarketingNav } from "@/components/marketing-nav";
+import { LogoWordmark } from "@/components/logo-wordmark";
 
 /**
  * The business details every legal page needs. Placeholders in [brackets]
@@ -33,11 +34,42 @@ export function LegalPage({ title, children }: { title: string; children: React.
 
 export function LegalFooter() {
   return (
-    <footer className="border-t border-ink-border bg-ink-soft py-10">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-6 gap-y-2 px-6 text-center font-mono text-xs uppercase tracking-wider text-cream-dim">
-        <span>© {new Date().getFullYear()} Qp Digital. All rights reserved.</span>
-        <Link href="/privacy" className="hover:text-gold-300">Privacy</Link>
-        <Link href="/terms" className="hover:text-gold-300">Terms</Link>
+    <footer className="border-t border-ink-border bg-ink-soft">
+      <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="lg:col-span-2">
+          <Link href="/" aria-label="Qp Digital home">
+            <LogoWordmark />
+          </Link>
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-cream-dim">
+            Websites, CRM, booking and more for growing businesses, built and kept running by one
+            specialist team.
+          </p>
+        </div>
+        <div>
+          <p className="text-sm font-semibold text-cream">Product</p>
+          <ul className="mt-4 space-y-2.5 text-sm text-cream-dim">
+            <li><Link href="/#services" className="hover:text-gold-300">Services</Link></li>
+            <li><Link href="/pricing" className="hover:text-gold-300">Pricing</Link></li>
+            <li><Link href="/#faq" className="hover:text-gold-300">FAQ</Link></li>
+          </ul>
+        </div>
+        <div>
+          <p className="text-sm font-semibold text-cream">Account</p>
+          <ul className="mt-4 space-y-2.5 text-sm text-cream-dim">
+            <li><Link href="/login" className="hover:text-gold-300">Log in</Link></li>
+            <li><Link href="/signup" className="hover:text-gold-300">Create account</Link></li>
+            <li><Link href="/access" className="hover:text-gold-300">Use an access code</Link></li>
+          </ul>
+        </div>
+      </div>
+      <div className="border-t border-ink-border">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 py-5 text-xs text-cream-dim">
+          <span>© {new Date().getFullYear()} Qp Digital. All rights reserved.</span>
+          <span className="flex gap-5">
+            <Link href="/privacy" className="hover:text-gold-300">Privacy</Link>
+            <Link href="/terms" className="hover:text-gold-300">Terms</Link>
+          </span>
+        </div>
       </div>
     </footer>
   );

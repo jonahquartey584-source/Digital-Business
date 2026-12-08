@@ -27,7 +27,7 @@ export function ShopAdminPassword({ siteId }: { siteId: string }) {
         </div>
       ) : (
         <form action={action} className="mt-4">
-          {state.error && <p className="mb-3 text-sm text-red-400">{state.error}</p>}
+          {state.error && <p className="mb-3 text-sm text-red-600">{state.error}</p>}
           <SubmitButton pendingText="Resetting…" className="btn-secondary">
             Set a new admin password
           </SubmitButton>

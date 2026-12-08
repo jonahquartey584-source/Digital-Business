@@ -45,7 +45,7 @@ export default async function EnquiriesPage({ params }: { params: Promise<{ site
             {e.status !== "done" && (
               <form action={setEnquiryStatus.bind(null, siteId, e.id, "done")}><button className="btn-ghost text-xs">Mark done</button></form>
             )}
-            <form action={deleteEnquiry.bind(null, siteId, e.id)}><button className="btn-ghost text-xs text-red-400">Delete</button></form>
+            <form action={deleteEnquiry.bind(null, siteId, e.id)}><button className="btn-ghost text-xs text-red-600">Delete</button></form>
           </div>
         </div>
       ))}

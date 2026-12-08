@@ -226,7 +226,7 @@ function Results({ deal }: Pick<TabProps, "deal">) {
                         <td
                           key={`${i}-${j}`}
                           className={`px-3 py-2 text-right font-mono text-xs tabular-nums ${j === 0 ? "border-l border-ink-border" : ""} ${
-                            neg ? "text-red-400" : "text-cream"
+                            neg ? "text-red-600" : "text-cream"
                           }`}
                         >
                           {typeof v === "number" ? gbp(v) : v}
@@ -276,7 +276,7 @@ function Results({ deal }: Pick<TabProps, "deal">) {
                       {OCCUPANCY.map((o) => {
                         const v = month(u, o, a, rate).surplus;
                         return (
-                          <td key={o} className={`px-3 py-2 text-right font-mono text-xs ${v < 0 ? "text-red-400" : "text-cream"}`}>
+                          <td key={o} className={`px-3 py-2 text-right font-mono text-xs ${v < 0 ? "text-red-600" : "text-cream"}`}>
                             {gbp(v)}
                           </td>
                         );

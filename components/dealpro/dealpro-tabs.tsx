@@ -25,7 +25,7 @@ export function DealProTabs() {
             className={`nav-link shrink-0 whitespace-nowrap rounded-t-lg border-b-2 px-3 py-2 ${
               active
                 ? "border-gold-400 text-gold-300"
-                : "border-transparent hover:bg-white/5"
+                : "border-transparent hover:bg-black/5"
             }`}
           >
             {tab.label}

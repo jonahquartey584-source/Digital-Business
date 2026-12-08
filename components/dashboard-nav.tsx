@@ -29,7 +29,7 @@ export function DashboardNav() {
             className={`block rounded-lg px-3 py-2 font-mono text-xs uppercase tracking-wider ${
               active
                 ? "border border-gold-600/40 bg-gold-500/10 text-gold-300"
-                : "text-cream-dim hover:bg-white/5 hover:text-cream"
+                : "text-cream-dim hover:bg-black/5 hover:text-cream"
             }`}
           >
             {link.label}

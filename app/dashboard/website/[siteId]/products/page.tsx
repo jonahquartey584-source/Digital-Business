@@ -46,7 +46,7 @@ export default async function ProductsPage({
               // eslint-disable-next-line @next/next/no-img-element
               <img src={p.image_url} alt="" className="h-14 w-14 rounded-md object-cover" />
             ) : (
-              <div className="h-14 w-14 rounded-md bg-white/5" />
+              <div className="h-14 w-14 rounded-md bg-black/[0.05]" />
             )}
             <div className="min-w-0 flex-1">
               <p className="truncate font-medium text-cream">
@@ -65,7 +65,7 @@ export default async function ProductsPage({
             </form>
             <Link href={`/dashboard/website/${siteId}/products?edit=${p.id}`} className="btn-ghost text-xs">Edit</Link>
             <form action={deleteProduct.bind(null, siteId, p.id)}>
-              <button className="btn-ghost text-xs text-red-400 hover:text-red-300">Delete</button>
+              <button className="btn-ghost text-xs text-red-600 hover:text-red-700">Delete</button>
             </form>
           </div>
         ))}

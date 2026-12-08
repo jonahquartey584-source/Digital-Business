@@ -92,7 +92,7 @@ export function BookingWidget({
         {searching ? (
           <p className="text-sm text-cream-dim">Checking availability…</p>
         ) : slotsError ? (
-          <p className="text-sm text-red-400">{slotsError}</p>
+          <p className="text-sm text-red-600">{slotsError}</p>
         ) : slots.length === 0 ? (
           <p className="text-sm text-cream-dim">No times available that day — try another date.</p>
         ) : (
@@ -149,7 +149,7 @@ export function BookingWidget({
           </div>
 
           {formState.error && (
-            <p className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-400">
+            <p className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-600">
               {formState.error}
             </p>
           )}

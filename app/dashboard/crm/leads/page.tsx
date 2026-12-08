@@ -15,7 +15,7 @@ const STATUS_LABEL: Record<LeadStatus, string> = {
 const STATUS_CLASS: Record<LeadStatus, string> = {
   new: "bg-gold-500/15 text-gold-300",
   contacted: "bg-blue-500/15 text-blue-300",
-  unqualified: "bg-white/10 text-cream-dim",
+  unqualified: "bg-black/[0.07] text-cream-dim",
   promoted: "bg-green-500/15 text-green-300",
 };
 
@@ -105,7 +105,7 @@ export default async function LeadsPage() {
                   </>
                 )}
                 <form action={deleteLead.bind(null, lead.id)}>
-                  <button type="submit" className="btn-ghost text-red-400 hover:text-red-300">
+                  <button type="submit" className="btn-ghost text-red-600 hover:text-red-700">
                     Delete
                   </button>
                 </form>

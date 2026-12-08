@@ -82,7 +82,7 @@ function Figure({ label, value, signed }: { label: string; value: number; signed
   return (
     <div className="lg:text-right">
       <span className="block text-[11px] text-cream-dim lg:hidden">{label}</span>
-      <span className={`font-mono text-sm tabular-nums ${signed && value < 0 ? "text-red-400" : "text-cream"}`}>
+      <span className={`font-mono text-sm tabular-nums ${signed && value < 0 ? "text-red-600" : "text-cream"}`}>
         {gbp(value)}
       </span>
     </div>

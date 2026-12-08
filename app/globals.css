@@ -3,7 +3,12 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: #8f5f22;
 }
 
 body {
@@ -13,52 +18,52 @@ body {
 
 /* ---------- Buttons ---------- */
 .btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 font-mono text-xs font-medium uppercase tracking-wider transition-colors disabled:opacity-50 disabled:pointer-events-none;
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-all duration-150 disabled:opacity-50 disabled:pointer-events-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-300;
 }
 .btn-primary {
-  @apply btn bg-gradient-to-b from-gold-300 to-gold-600 text-ink font-semibold hover:from-gold-200 hover:to-gold-500;
+  @apply btn bg-gold-300 text-white shadow-sm hover:bg-gold-700 hover:shadow-md;
 }
 .btn-secondary {
-  @apply btn border border-gold-600/60 text-cream hover:border-gold-400 hover:text-gold-300;
+  @apply btn border border-ink-border bg-white text-cream shadow-sm hover:border-gold-400 hover:text-gold-300;
 }
 .btn-ghost {
-  @apply btn text-cream-dim hover:text-cream;
+  @apply btn px-3 text-cream-dim hover:bg-black/5 hover:text-cream;
 }
 
 /* ---------- Forms ---------- */
 .input {
-  @apply w-full rounded-md border border-ink-border bg-ink-soft px-3 py-2 text-sm text-cream placeholder:text-cream-dim/50 focus:outline-none focus:ring-1 focus:ring-gold-400 focus:border-gold-400;
+  @apply w-full rounded-lg border border-ink-border bg-white px-3.5 py-2.5 text-sm text-cream placeholder:text-cream-dim/60 focus:outline-none focus:ring-2 focus:ring-gold-300/30 focus:border-gold-300;
 }
 .label {
-  @apply block text-sm font-medium text-cream-dim mb-1;
+  @apply block text-sm font-medium text-cream mb-1.5;
 }
 
 /* ---------- Surfaces ---------- */
 .card {
-  @apply rounded-xl border border-ink-border bg-ink-card shadow-lg shadow-black/20;
+  @apply rounded-2xl border border-ink-border bg-ink-card shadow-[0_1px_2px_rgba(43,34,23,0.04),0_8px_24px_-12px_rgba(43,34,23,0.12)];
 }
 .badge {
-  @apply inline-flex items-center rounded-full border px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-wide;
+  @apply inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium;
 }
 .badge-gold {
-  @apply badge border-gold-600/40 bg-gold-500/10 text-gold-300;
+  @apply badge border-gold-600/50 bg-gold-500/10 text-gold-300;
 }
 .badge-neutral {
-  @apply badge border-ink-border bg-white/5 text-cream-dim;
+  @apply badge border-ink-border bg-black/[0.04] text-cream-dim;
 }
 .badge-success {
-  @apply badge border-emerald-500/30 bg-emerald-500/10 text-emerald-400;
+  @apply badge border-emerald-600/25 bg-emerald-500/10 text-emerald-700;
 }
 .badge-warning {
-  @apply badge border-amber-500/30 bg-amber-500/10 text-amber-400;
+  @apply badge border-amber-600/30 bg-amber-500/10 text-amber-700;
 }
 .badge-danger {
-  @apply badge border-red-500/30 bg-red-500/10 text-red-400;
+  @apply badge border-red-600/25 bg-red-500/10 text-red-700;
 }
 
-/* ---------- Nav links (uppercase mono, matches qp-digital.netlify.app) ---------- */
+/* ---------- Nav links ---------- */
 .nav-link {
-  @apply font-mono text-xs uppercase tracking-wider text-cream-dim transition-colors hover:text-gold-300;
+  @apply text-sm font-medium text-cream-dim transition-colors hover:text-gold-300;
 }
 
 /* ---------- Deal Pro: print only the investor pack ---------- */

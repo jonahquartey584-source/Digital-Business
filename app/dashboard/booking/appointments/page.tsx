@@ -35,7 +35,7 @@ export default async function AppointmentsPage() {
       </div>
       {new Date(booking.starts_at).getTime() >= now && (
         <form action={cancelBooking.bind(null, booking.id)}>
-          <button type="submit" className="btn-ghost text-xs text-red-400 hover:text-red-300">
+          <button type="submit" className="btn-ghost text-xs text-red-600 hover:text-red-700">
             Cancel
           </button>
         </form>

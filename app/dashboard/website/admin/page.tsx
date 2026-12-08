@@ -58,7 +58,7 @@ export default async function WebsiteAdminPage() {
                         {c.last_used_at && ` · used ${new Date(c.last_used_at).toLocaleDateString("en-GB")}`}
                       </span>
                       {!c.revoked && (
-                        <form action={revokeAccessCode.bind(null, c.id)}><button className="btn-ghost text-xs text-red-400">Revoke</button></form>
+                        <form action={revokeAccessCode.bind(null, c.id)}><button className="btn-ghost text-xs text-red-600">Revoke</button></form>
                       )}
                     </li>
                   ))}
@@ -66,7 +66,7 @@ export default async function WebsiteAdminPage() {
                 <AccessCodeForm siteId={site.id} />
               </div>
               <form action={deleteSite.bind(null, site.id)}>
-                <button className="btn-ghost text-xs text-red-400">Delete site and all its data</button>
+                <button className="btn-ghost text-xs text-red-600">Delete site and all its data</button>
               </form>
             </div>
           </details>

@@ -42,7 +42,7 @@ function Bar({ label, count, total, colorClass }: { label: string; count: number
         <span className="text-cream">{label}</span>
         <span className="text-cream-dim">{count}</span>
       </div>
-      <div className="h-2 overflow-hidden rounded-full bg-white/5">
+      <div className="h-2 overflow-hidden rounded-full bg-black/[0.05]">
         <div className={`h-full rounded-full ${colorClass}`} style={{ width: `${pct}%` }} />
       </div>
     </div>
@@ -110,7 +110,7 @@ export default async function ReportingPage() {
                 label={STAGE_LABEL[stage]}
                 count={count}
                 total={dealList.length}
-                colorClass={stage === "won" ? "bg-green-500" : stage === "lost" ? "bg-white/20" : "bg-gold-400"}
+                colorClass={stage === "won" ? "bg-green-500" : stage === "lost" ? "bg-black/10" : "bg-gold-400"}
               />
             ))}
           </div>

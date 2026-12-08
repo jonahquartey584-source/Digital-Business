@@ -67,7 +67,7 @@ export function DiligenceTab({ deal, update, runAi, aiConfigured, toast }: TabPr
                 </div>
                 <p className="mt-1 text-sm text-cream-dim lg:ml-6">{t.d}</p>
                 {x.ai && (
-                  <div className="mt-3 rounded-r-md border-l-2 border-gold-400 bg-white/[0.03] px-3 py-2 text-sm text-cream lg:ml-6">
+                  <div className="mt-3 rounded-r-md border-l-2 border-gold-400 bg-black/[0.03] px-3 py-2 text-sm text-cream lg:ml-6">
                     <div className="mb-0.5 text-xs font-semibold text-gold-300">
                       AI draft <span className="ml-1.5 font-normal text-cream-dim">Verify before relying on it</span>
                     </div>

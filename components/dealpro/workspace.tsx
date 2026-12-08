@@ -154,7 +154,7 @@ export function DealWorkspace({
               : saveState === "unsaved"
                 ? "Unsaved changes"
                 : saveState === "error"
-                  ? <button className="text-red-400 hover:underline" onClick={() => void flush()}>Save failed — retry</button>
+                  ? <button className="text-red-600 hover:underline" onClick={() => void flush()}>Save failed — retry</button>
                   : "All changes saved"}
           </span>
           <Link href="/dashboard/dealpro/credits" className="font-mono hover:text-cream">
@@ -173,7 +173,7 @@ export function DealWorkspace({
             className={`shrink-0 whitespace-nowrap rounded-md px-3 py-1.5 text-sm ${
               tab === t
                 ? "border border-gold-600/40 bg-gold-500/10 text-gold-300"
-                : "border border-transparent text-cream-dim hover:bg-white/5 hover:text-cream"
+                : "border border-transparent text-cream-dim hover:bg-black/5 hover:text-cream"
             }`}
           >
             {TAB_LABEL[t]}

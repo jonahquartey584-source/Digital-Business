@@ -26,7 +26,7 @@ export default async function MediaPage({ params }: { params: Promise<{ siteId: 
               <p className="truncate text-xs text-cream-dim">{m.filename}</p>
               <input readOnly className="input text-xs" value={m.url} />
               <form action={deleteSiteMedia.bind(null, siteId, m.id)}>
-                <button className="btn-ghost text-xs text-red-400">Delete</button>
+                <button className="btn-ghost text-xs text-red-600">Delete</button>
               </form>
             </div>
           </div>

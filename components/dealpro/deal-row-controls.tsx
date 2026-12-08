@@ -40,7 +40,7 @@ export function DealRowControls({ id, status, name }: { id: string; status: Deal
       </Link>
       <button
         type="button"
-        className={`btn-ghost px-2 py-1.5 ${confirming ? "text-red-400 hover:text-red-300" : ""}`}
+        className={`btn-ghost px-2 py-1.5 ${confirming ? "text-red-600 hover:text-red-700" : ""}`}
         disabled={pending}
         onClick={() => {
           if (!confirming) {

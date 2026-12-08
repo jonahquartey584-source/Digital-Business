@@ -17,9 +17,9 @@ import type { ClientSite, SiteProduct } from "@/lib/supabase/types";
 
 function Status({ state, okText = "Saved — your website is updated." }: { state: FormState; okText?: string }) {
   if (state.error)
-    return <p className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-400">{state.error}</p>;
+    return <p className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-600">{state.error}</p>;
   if (state.ok)
-    return <p className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-400">{okText}</p>;
+    return <p className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-700">{okText}</p>;
   return null;
 }
 
@@ -228,7 +228,7 @@ export function AccessCodeForm({ siteId }: { siteId: string }) {
         <input className="input" name="label" placeholder="Label (e.g. Owner)" />
         <SubmitButton pendingText="…" className="btn-secondary whitespace-nowrap">New code</SubmitButton>
       </div>
-      {state.error && <p className="text-sm text-red-400">{state.error}</p>}
+      {state.error && <p className="text-sm text-red-600">{state.error}</p>}
       {state.code && (
         <div className="rounded-lg border border-gold-600/40 bg-gold-500/10 p-3">
           <p className="font-mono text-lg tracking-widest text-gold-300">{state.code}</p>

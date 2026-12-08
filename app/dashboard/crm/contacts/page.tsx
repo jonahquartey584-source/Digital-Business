@@ -78,7 +78,7 @@ export default async function ContactsPage() {
                 </p>
               </Link>
               <form action={deleteContact.bind(null, contact.id)}>
-                <button type="submit" className="btn-ghost text-red-400 hover:text-red-300">
+                <button type="submit" className="btn-ghost text-red-600 hover:text-red-700">
                   Delete
                 </button>
               </form>
