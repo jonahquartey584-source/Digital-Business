@@ -24,6 +24,7 @@ export default async (_req: Request, _context: Context) => {
       activatedAt: client.activatedAt,
       liveUrl: client.liveUrl,
       deliverableFileUrl: client.deliverableFileUrl,
+      hasAdmin: Boolean(client.adminUrl),
     });
   }
 

@@ -33,6 +33,8 @@ export default async (req: Request, context: Context) => {
   const deliverableFileUrl = String(input.deliverableFileUrl ?? "").trim();
   const paymentUrl = String(input.paymentUrl ?? "").trim();
   const liveUrl = String(input.liveUrl ?? "").trim();
+  const adminUrlRaw = String(input.adminUrl ?? "").trim();
+  const adminUrl = /^https:\/\//i.test(adminUrlRaw) ? adminUrlRaw : "";
   const websiteZipUrl = String(input.websiteZipUrl ?? "").trim();
   const clientEmail = String(input.clientEmail ?? "").trim();
 
@@ -69,6 +71,7 @@ export default async (req: Request, context: Context) => {
     deliverableFileUrl: deliverableFileUrl || null,
     paymentUrl,
     liveUrl: liveUrl || null,
+    adminUrl: adminUrl || null,
     websiteZipUrl: websiteZipUrl || null,
     clientEmail: clientEmail || null,
     status: "pending_payment",

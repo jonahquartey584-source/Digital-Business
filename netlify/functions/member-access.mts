@@ -46,6 +46,7 @@ export default async (req: Request, _context: Context) => {
       activatedAt: client.activatedAt,
       liveUrl: client.liveUrl,
       deliverableFileUrl: client.deliverableFileUrl,
+      hasAdmin: Boolean(client.adminUrl),
     }));
   return json(200, { status: "ok", purchases });
 };

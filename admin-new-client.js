@@ -232,6 +232,7 @@ function render() {
   const basePaymentUrl = adminForm.adminPaymentUrl.value.trim();
   const liveUrl = adminForm.adminLiveUrl.value.trim();
   const clientEmail = adminForm.adminClientEmail.value.trim();
+  const adminUrl = adminForm.adminAdminUrl ? adminForm.adminAdminUrl.value.trim() : "";
 
   // Belt-and-braces: the inputs are also marked `required`, but don't rely
   // on that alone (e.g. a re-triggered submit via regenerateBtn skips
@@ -283,6 +284,7 @@ function render() {
     websiteZipUrl: uploadedWebsiteZipUrl,
     paymentUrl,
     liveUrl,
+    adminUrl,
     clientEmail,
   };
 

@@ -283,6 +283,10 @@ export interface ClientRecord {
   // set and the client pays — either way, this is what "Open Website" on
   // web-development.html actually links to.
   liveUrl: string | null;
+  // Optional https link to a separate admin page for this client (e.g. a
+  // shop manager). Never sent to the browser; the portal button goes through
+  // /api/member-admin-link, which signs the client straight in.
+  adminUrl?: string | null;
   // A .zip of the actual site (index.html + assets) uploaded in New Client
   // Setup — same "uploads" Blobs store/upload endpoint as previewFileUrl,
   // just a different field so the mockup shown pre-payment and the real
