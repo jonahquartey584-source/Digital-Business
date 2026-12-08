@@ -264,6 +264,25 @@ export async function provisionRealAppAccess(email: string, product: RealAppProd
   }
 }
 
+/**
+ * The admin page link for a client: the record's own adminUrl, else an entry
+ * for their email in the MEMBER_ADMIN_LINKS environment variable (a JSON
+ * object such as {"client@example.com":"https://their-site.com/staff"}).
+ * https only.
+ */
+export function adminUrlFor(client: { adminUrl?: string | null; clientEmail?: string | null }): string | null {
+  const own = (client.adminUrl ?? "").trim();
+  if (/^https:\/\//i.test(own)) return own;
+  try {
+    const map = JSON.parse(Netlify.env.get("MEMBER_ADMIN_LINKS") ?? "{}") as Record<string, string>;
+    const email = (client.clientEmail ?? "").trim().toLowerCase();
+    const url = String(map[email] ?? "").trim();
+    return /^https:\/\//i.test(url) ? url : null;
+  } catch {
+    return null;
+  }
+}
+
 export interface ClientRecord {
   account: string;
   code: string;

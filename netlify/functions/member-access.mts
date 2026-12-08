@@ -1,7 +1,7 @@
 import type { Config, Context } from "@netlify/functions";
 import { getStore } from "@netlify/blobs";
 import { createHash } from "node:crypto";
-import { json, safeEqual, type ClientRecord } from "./_shared.mts";
+import { adminUrlFor, json, safeEqual, type ClientRecord } from "./_shared.mts";
 
 function normalizeCode(value: unknown): string {
   return String(value ?? "").replace(/\D/g, "");
@@ -46,7 +46,7 @@ export default async (req: Request, _context: Context) => {
       activatedAt: client.activatedAt,
       liveUrl: client.liveUrl,
       deliverableFileUrl: client.deliverableFileUrl,
-      hasAdmin: Boolean(client.adminUrl),
+      hasAdmin: Boolean(adminUrlFor(client)),
     }));
   return json(200, { status: "ok", purchases });
 };

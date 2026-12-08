@@ -1,7 +1,7 @@
 import type { Config, Context } from "@netlify/functions";
 import { getStore } from "@netlify/blobs";
 import { getUser } from "@netlify/identity";
-import { json, type ClientRecord } from "./_shared.mts";
+import { adminUrlFor, json, type ClientRecord } from "./_shared.mts";
 
 export default async (_req: Request, _context: Context) => {
   const user = await getUser();
@@ -24,7 +24,7 @@ export default async (_req: Request, _context: Context) => {
       activatedAt: client.activatedAt,
       liveUrl: client.liveUrl,
       deliverableFileUrl: client.deliverableFileUrl,
-      hasAdmin: Boolean(client.adminUrl),
+      hasAdmin: Boolean(adminUrlFor(client)),
     });
   }
 
