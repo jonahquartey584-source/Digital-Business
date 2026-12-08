@@ -55,6 +55,18 @@ export default async (req: Request, context: Context) => {
     return json(200, { status: "ok", code: code.replace(/(\d{4})(?=\d)/g, "$1 ") });
   }
 
+  if (action === "set_admin_url") {
+    // A private https link (e.g. the client's shop admin page) shown to this
+    // member as an "Open shop admin" button. Empty clears it.
+    const raw = String(input.adminUrl ?? "").trim();
+    if (raw && !/^https:\/\/[^\s]+$/i.test(raw)) {
+      return json(400, { status: "error", message: "The link must start with https://" });
+    }
+    client.adminUrl = raw || null;
+    await store.setJSON(account, client);
+    return json(200, { status: "ok", adminUrl: client.adminUrl });
+  }
+
   if (action === "update_access") {
     const services = Array.isArray(input.services)
       ? input.services.map((value) => String(value)).filter(Boolean)
