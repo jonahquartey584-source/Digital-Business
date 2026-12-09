@@ -128,3 +128,6 @@ body::before,body::after,.scroll-progress,#scrollProgress{display:none!important
 .work__text .btn{margin:0}
 .work__meter{margin-top:26px!important;display:block;clear:both}
 @media (max-width:900px){.work__meter{margin-top:20px!important}.work__text .btn{margin-bottom:6px}}
+.brand__name,.brand__name *{color:var(--ink)!important;background:none!important;-webkit-text-fill-color:var(--ink)!important;opacity:1!important}
+.nav a.nav-secondary{color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important;opacity:1!important}
+.site-footer .brand__name,.site-footer .brand__name *{color:#fff!important;-webkit-text-fill-color:#fff!important}
